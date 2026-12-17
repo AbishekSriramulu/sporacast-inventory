@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sporacast-inventory"
+version = "0.1.0"
+description = "Automatic protection-period demand forecasts and Stockcast inventory evaluation"
+requires-python = ">=3.11,<3.13"
+readme = "README.md"
+dependencies = [
+  "sporacast==0.3.0",
+  "catboost==1.2.10",
+  "lightgbm==4.6.0",
+  "numpy==1.26.4",
+  "scipy==1.15.3",
+  "pandas==2.1.4",
+  "joblib>=1.4,<2",
+]
+
+[project.optional-dependencies]
+replay = ["stockcast==0.2.0"]
+
+[project.urls]
+Repository = "https://github.com/AbishekSriramulu/sporacast-inventory"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sporacast_inventory"]
